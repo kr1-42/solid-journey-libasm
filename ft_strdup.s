@@ -5,7 +5,7 @@ extern ft_strcpy
 section .text
 
 ft_strdup:
-    push rsi                ; Save rsi and align stack (misaligned 8 → 0 mod 16)
+    push rdi                ; Save the source pointer and align stack (misaligned 8 → 0 mod 16)
     mov rsi, rdi            ; Move input string pointer to rsi (preserve it)
     xor rcx, rcx            ; Clear rcx to use as a counter
 
@@ -20,8 +20,8 @@ ft_strdup:
 
     ; Allocate memory for the new string
     mov rdi, rcx              ; Set rdi to the length (for malloc)
-    call malloc                ; Call malloc to allocate memory (stack is aligned)
-    test rax, rax             ; Check if malloc succeeded
+    call malloc wrt ..plt               ; Call malloc to allocate memory (stack is aligned)
+    test rax, rax
     jz .malloc_failed         ; If it failed, jump to error handling
 
     ; Copy the string to the newly allocated memory
